@@ -10,8 +10,8 @@ let package = Package(
     ],
     targets: [
         .target(name: "CartDomain"),
-        .target(name: "CatalogData", dependencies: []),
-        .target(name: "ShoppingApp", dependencies: ["CartDomain"]),
+        .target(name: "CatalogData", dependencies: ["CartDomain"]),
+        .target(name: "ShoppingApp", dependencies: ["CartDomain", "CatalogData"]),
         .executableTarget(name: "ShopDemo", dependencies: ["ShoppingApp", "CartDomain", "CatalogData"]),
         .testTarget(name: "ArchitectureTests", dependencies: ["CartDomain", "CatalogData", "ShoppingApp"])
     ]
